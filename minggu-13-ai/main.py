@@ -1,6 +1,7 @@
 import os
 from typing import Literal
 import httpx
+import asyncio
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -83,6 +84,7 @@ async def tanya_llm(sistem: str, isi: str) -> Ringkasan:
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas_pengumuman(body: TeksIn):
     if MODE == "tiruan":
+        await asyncio.sleep(3)
         return Ringkasan(
             poin=[
                 "Pengumuman telah diterima dan diringkas dalam mode tiruan.",
