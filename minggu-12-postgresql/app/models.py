@@ -5,6 +5,7 @@ from app.database import Base
 
 
 class Matkul(Base):
+    deskripsi: Mapped[str | None] = mapped_column(Text, nullable=True)
     __tablename__ = "matkul"
     __table_args__ = (
         CheckConstraint("sks BETWEEN 1 AND 6", name="matkul_sks_check"),
